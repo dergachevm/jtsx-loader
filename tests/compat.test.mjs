@@ -32,7 +32,7 @@ test('legacy HTML, whitespace, attributes and component result types', t => {
         assert.equal(h('p', { __escape: 0 }), '<p></p>');
         assert.equal(h('input', { disabled: true, required: false, id: undefined, title: null }), '<input disabled="true" id title="null"/>');
         assert.equal(h('div', { className: 'a', 'data-x': 'b', style: { color: 'red', '--gap': 0 } }), '<div class="a" data-x="b" style="color: red; --gap: 0;"></div>');
-        assert.equal(h('p', { __raw: '<b>B</b>', __escape: '<i>C</i>' }, 'A'), '<p>A<b>B</b>&lt;i&gt;C&lt;&#x2F;i&gt;</p>');
+        assert.equal(h('p', { __raw: '<b>B</b>', __escape: '<i>C</i>' }, 'A'), '<p>A<b>B</b>&lt;i&gt;C&lt;/i&gt;</p>');
         const props = p => p;
         assert.deepEqual(h(props, null), { children: [] });
         assert.deepEqual(h(props, { title: 'T' }, 'A'), { title: 'T', children: 'A' });

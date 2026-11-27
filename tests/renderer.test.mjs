@@ -15,12 +15,12 @@ test('legacy attribute warning does not rewrite without opt-in', t => {
     ` }));
 });
 
-test('escapeHtml preserves backslashes and existing entity spellings', t => {
+test('escapeHtml preserves slashes and escapes HTML delimiters', t => {
     expectSuccess(runFixture(t, { code: `
         import { escapeHtml } from 'jtsx-loader/factory/jsxUtils.js';
         const slash = String.fromCharCode(92);
         assert.equal(escapeHtml('C:' + slash + 'temp' + slash + 'file'), 'C:' + slash + 'temp' + slash + 'file');
-        assert.equal(escapeHtml('&<>' + String.fromCharCode(34, 39, 47)), '&amp;&lt;&gt;&quot;&#39;&#x2F;');
+        assert.equal(escapeHtml('&<>' + String.fromCharCode(34, 39, 47)), '&amp;&lt;&gt;&quot;&#39;/');
     ` }));
 });
 
@@ -42,7 +42,7 @@ test('escapeAttributes encodes values once, preserves attribute rules and leaves
         config: `export default { escapeAttributes: true };`,
         code: `
             import { _jsx as h } from 'jtsx-loader/factory/jsxFactory.js';
-            assert.equal(h('input', { value: '" onfocus="<&/' }), '<input value="&quot; onfocus=&quot;&lt;&amp;&#x2F;"/>');
+            assert.equal(h('input', { value: '" onfocus="<&/' }), '<input value="&quot; onfocus=&quot;&lt;&amp;/"/>');
             assert.equal(h('p', { title: 'a&b' }, '<b>x</b>'), '<p title="a&amp;b"><b>x</b></p>');
             assert.equal(h('input', { disabled: true, required: false, id: undefined, title: null }), '<input disabled="true" id title="null"/>');
             assert.equal(h('p', { style: { content: '"<&' } }), '<p style="content: &quot;&lt;&amp;;"></p>');

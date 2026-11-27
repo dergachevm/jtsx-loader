@@ -57,7 +57,7 @@ try {
         import * as oldUtils from 'jtsx-loader/factory/utils.js';
         import oldAttributes from 'jtsx-loader/factory/possibleAttributes.js';
         assert.equal(renderToString(Page({ title: '<Hello>' })), '<h1>&lt;Hello&gt;</h1>');
-        assert.equal(renderToString(_jsx('p', null, '<b>text</b>')), '<p>&lt;b&gt;text&lt;&#x2F;b&gt;</p>');
+        assert.equal(renderToString(_jsx('p', null, '<b>text</b>')), '<p>&lt;b&gt;text&lt;/b&gt;</p>');
         assert.equal(renderToString(_jsx('p', null, raw('<b>html</b>'))), '<p><b>html</b></p>');
         assert.equal(renderToString(await asyncJSX('p', null, Promise.resolve('new'))), '<p>new</p>');
         assert.equal(escapeHtml('<'), '&lt;');

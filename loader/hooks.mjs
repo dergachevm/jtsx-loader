@@ -2,8 +2,6 @@ import { fileURLToPath } from 'node:url';
 import { isBuiltin } from 'node:module';
 import { transformSync } from 'esbuild';
 
-// TODO: убрать esm-reload
-// INSPIRED: https://github.com/pygy/esm-reload/tree/main
 let id = 0;
 export function resolveReload(result, context) {
     if (!isBuiltin(result.url) && context.parentURL) {

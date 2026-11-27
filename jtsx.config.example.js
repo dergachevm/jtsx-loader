@@ -17,7 +17,7 @@ export default {
     // When true - rewrite react camelCase attributes into default HTML name style
     rewriteReactAttrs: false,
 
-    // Esbuild transform config https://esbuild.github.io/api/#transform
+    // Options passed to esbuild's transform API.
     esbuildTransformConfig: undefined,
 
     // Set injectFactory: true and switch this path to factory/asyncFactory.js

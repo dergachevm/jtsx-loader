@@ -9,7 +9,12 @@ for (const factory of ['jsxFactory', 'asyncFactory']) {
             import { _jsx as h, _jsxFragment as F } from 'jtsx-loader/factory/${factory}.js';
             import { raw, renderToString } from 'jtsx-loader';
             const text = '<b>text</b>&';
-            const escaped = '&lt;b&gt;text&lt;&#x2F;b&gt;&amp;';
+            const escaped = '&lt;b&gt;text&lt;/b&gt;&amp;';
+            const image = 'https://example.invalid/images/preview.png';
+            assert.equal(
+                renderToString(await h('meta', { property: 'og:image', content: image })),
+                '<meta property="og:image" content="' + image + '"/>',
+            );
             assert.equal(renderToString(await h('p', { title: '\"<&' }, text)), '<p title="&quot;&lt;&amp;">' + escaped + '</p>');
             assert.equal(renderToString(await h('p', null, raw(text))), '<p>' + text + '</p>');
             const child = await h('b', null, text);
@@ -19,7 +24,7 @@ for (const factory of ['jsxFactory', 'asyncFactory']) {
             assert.equal(renderToString(await h('p', { __escape: 0, __raw: 0 })), '<p>00</p>');
             assert.equal(renderToString(await h('p', { __escape: text }, text)), '<p>' + escaped + escaped + '</p>');
             assert.equal(renderToString(await h('p', { title: raw('\"<&') })), '<p title="&quot;&lt;&amp;"></p>');
-            assert.equal(renderToString(await h('p', null, String(child))), '<p>&lt;b&gt;' + escaped.replaceAll('&', '&amp;') + '&lt;&#x2F;b&gt;</p>');
+            assert.equal(renderToString(await h('p', null, String(child))), '<p>&lt;b&gt;' + escaped.replaceAll('&', '&amp;') + '&lt;/b&gt;</p>');
             assert.throws(() => renderToString(Promise.resolve('x')), /await/i);
             assert.throws(() => raw(Promise.resolve('x')), /await/i);
             assert.throws(() => renderToString({ html: '<b>fake</b>' }), /child/i);
@@ -47,7 +52,7 @@ test('JSX/TSX components keep props as data and trust through reload boundaries'
                 const { default: Page } = await import('./Page.tsx' + suffix);
                 const output = Page();
                 assert.equal(typeof output, 'object');
-                assert.equal(renderToString(h('article', null, output)), '<article><main><span title="&quot;&lt;&amp;">&lt;i&gt;x&lt;&#x2F;i&gt;</span><b>raw</b></main></article>');
+                assert.equal(renderToString(h('article', null, output)), '<article><main><span title="&quot;&lt;&amp;">&lt;i&gt;x&lt;/i&gt;</span><b>raw</b></main></article>');
             }`,
         }),
     );

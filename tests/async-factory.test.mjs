@@ -37,7 +37,7 @@ test('async payloads retain zero and scalar values while text remains explicitly
         assert.equal(await h('p', { __raw: 0, __escape: 0 }, 'A'), '<p>A00</p>');
         assert.equal(await h('p', { __escape: false }), '<p>false</p>');
         assert.equal(await h('p', { __raw: null, __escape: undefined }), '<p></p>');
-        assert.equal(await h('p', { __escape: '<i>C</i>' }, '<b>B</b>'), '<p><b>B</b>&lt;i&gt;C&lt;&#x2F;i&gt;</p>');
+        assert.equal(await h('p', { __escape: '<i>C</i>' }, '<b>B</b>'), '<p><b>B</b>&lt;i&gt;C&lt;/i&gt;</p>');
     ` }));
 });
 

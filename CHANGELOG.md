@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preserve literal forward slashes in escaped HTML text and attribute values, including URLs in `href`, `src` and `og:image`.
+
 - Expand the README migration guide to cover upgrades from 0.1.15, separating compatible 0.1.16–0.1.18 additions from the current rendering API changes.
 
 - Use `npm install jtsx-loader` as the documented installation path. Include setup for a new project with `npm init -y` and ESM configuration, alongside installation in an existing project.

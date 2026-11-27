@@ -10,7 +10,7 @@ test('client factory options are explicit and isolated from Node config', () => 
     const legacy = createFactory({ escapeChildren: false });
     assert.equal(
         renderToString(normal._jsx('p', null, '<b>x</b>')),
-        '<p>&lt;b&gt;x&lt;&#x2F;b&gt;</p>',
+        '<p>&lt;b&gt;x&lt;/b&gt;</p>',
     );
     assert.equal(legacy._jsx('p', null, '<b>x</b>'), '<p><b>x</b></p>');
     assert.equal(
